@@ -1,17 +1,29 @@
-# mostrar numa janela informações da rede WiFi
+# wifiInfo — informações da rede para NVDA
 
-## Informações
-* Autor: Francisco Figueiredo farfpt@gmail.com
-* Criado em 21/01/2026
-* Compatibilidade: NVDA versão 2019.3 e posteriores
+Extra para NVDA, em Windows, desenvolvido por Francisco Figueiredo (farfpt@gmail.com). Criado em 21/01/2026.
 
-## Apresentação
-Este complemento mostra uma janela com o nome da rede sem fios atual, a palavra passe dessa rede, o IP v4 da máquina, IP v4 do gateway e o IP v4 externo.
-O comando é nvda + alt + n, que pode ser alterado na categoria diversos em definir comandos.
+## Funcionalidades
 
-## Alterações
+- Consulta do nome da rede Wi-Fi e da palavra-passe guardada, quando disponível.
+- Consulta dos endereços IPv4 local, do gateway e público.
+- Teste de velocidade da ligação, quando a dependência externa está disponível.
 
-Versão 1.0
-* Lançamento inicial
+## Instalação e utilização
 
+Instale através da Loja de Extras do NVDA ou descarregue o ficheiro `.nvda-addon` na página [Releases](https://github.com/franciscoarsfigueiredo/wifiInfo/releases/latest). Abra o ficheiro com o NVDA e siga as instruções de instalação.
 
+Prima NVDA+Alt+N para consultar as informações da rede. O gesto pode ser alterado em Definir comandos, na categoria Diversos.
+
+Consulte a Loja de Extras para verificar a compatibilidade da versão publicada com a sua versão do NVDA.
+
+## Privacidade
+
+A consulta do IP público utiliza um serviço externo (ipv4.icanhazip.com). O teste de velocidade comunica com servidores externos e pode consumir dados. Não partilhe palavras-passe nem informações de rede sensíveis em relatórios de erros.
+
+## Código e licenças
+
+O código Python disponível encontra-se em [wifiInfo.py](wifiInfo.py). Consulte [LICENSE](LICENSE) para a licença do projeto e [THIRD_PARTY.md](THIRD_PARTY.md) para informações sobre dependências externas. A árvore atual ainda não contém todos os elementos necessários para reproduzir o instalador publicado.
+
+## Histórico e suporte
+
+Consulte as [versões publicadas](https://github.com/franciscoarsfigueiredo/wifiInfo/releases) e o [histórico](CHANGELOG.md). Para comunicar problemas ou sugerir melhorias, utilize [Issues](https://github.com/franciscoarsfigueiredo/wifiInfo/issues).
