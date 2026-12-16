@@ -1,6 +1,6 @@
 # wifiInfo — informações da rede para NVDA
 
-Extra para NVDA, em Windows, desenvolvido por Francisco Figueiredo (farfpt@gmail.com). Criado em 21/01/2026.
+Extra para NVDA, em Windows, desenvolvido por Francisco Figueiredo (farfpt@gmail.com) e Nuno Costa (nrfcosta21@gmail.com). Criado em 21/01/2026.
 
 ## Funcionalidades
 
@@ -14,7 +14,7 @@ Instale através da Loja de Extras do NVDA ou descarregue o ficheiro `.nvda-addo
 
 Prima NVDA+Alt+N ou escolha «Obter dados da rede» no menu Ferramentas do NVDA. O gesto pode ser alterado em Definir comandos, na categoria Obter dados da rede.
 
-Consulte a Loja de Extras para verificar a compatibilidade da versão publicada com a sua versão do NVDA.
+Versão 2.1.3: NVDA 2019.3 ou posterior; última versão testada: 2026.3, conforme o manifesto publicado.
 
 ## Privacidade
 
