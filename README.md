@@ -10,9 +10,9 @@ Extra para NVDA, em Windows, desenvolvido por Francisco Figueiredo (farfpt@gmail
 
 ## Instalação e utilização
 
-Instale através da Loja de Extras do NVDA ou descarregue o ficheiro `.nvda-addon` na página [Releases](https://github.com/franciscoarsfigueiredo/wifiInfo/releases/latest). Abra o ficheiro com o NVDA e siga as instruções de instalação.
+Instale através da Loja de Extras do NVDA ou descarregue o ficheiro `.nvda-addon` através do [descarregamento direto da versão mais recente](https://github.com/franciscoarsfigueiredo/wifiInfo/releases/latest/download/wifiInfo.nvda-addon). Abra o ficheiro com o NVDA e siga as instruções de instalação.
 
-Prima NVDA+Alt+N para consultar as informações da rede. O gesto pode ser alterado em Definir comandos, na categoria Diversos.
+Prima NVDA+Alt+N ou escolha «Obter dados da rede» no menu Ferramentas do NVDA. O gesto pode ser alterado em Definir comandos, na categoria Obter dados da rede.
 
 Consulte a Loja de Extras para verificar a compatibilidade da versão publicada com a sua versão do NVDA.
 
