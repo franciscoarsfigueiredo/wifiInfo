@@ -40,3 +40,7 @@ Adicionado um sinal sonoro intermitente durante a recolha dos dados da rede, que
 ### Versão 2.1.3
 
 Adicionada a opção «Obter dados da rede» ao menu Ferramentas do NVDA e uma categoria com o mesmo nome em Definir comandos. Corrigida a inicialização do menu para evitar falhas no carregamento do extra e acrescentado o registo de erros relacionados com o menu. Mantidos o atalho NVDA+Alt+N e o sinal sonoro.
+
+### Versão 2.1.4
+
+Adicionada a tradução inglesa das mensagens e da documentação. Uniformizadas as pastas portuguesas da documentação e das traduções para «pt», mantendo o português como idioma original. Mantidas as restantes funcionalidades.

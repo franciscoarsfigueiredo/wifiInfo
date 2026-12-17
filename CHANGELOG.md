@@ -1,5 +1,9 @@
 # Histórico de alterações
 
+## 2.1.4
+
+- Adicionada a tradução inglesa das mensagens e da documentação. Uniformizadas as pastas portuguesas da documentação e das traduções para «pt», mantendo o português como idioma original. Mantidas as restantes funcionalidades.
+
 ## 2.1.3
 
 - Adicionada a opção «Obter dados da rede» ao menu Ferramentas e a categoria com o mesmo nome em Definir comandos.

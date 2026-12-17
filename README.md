@@ -14,7 +14,7 @@ Instale através da Loja de Extras do NVDA ou descarregue o ficheiro `.nvda-addo
 
 Prima NVDA+Alt+N ou escolha «Obter dados da rede» no menu Ferramentas do NVDA. O gesto pode ser alterado em Definir comandos, na categoria Obter dados da rede.
 
-Versão 2.1.3: NVDA 2019.3 ou posterior; última versão testada: 2026.3, conforme o manifesto publicado.
+Versão 2.1.4: NVDA 2019.3 ou posterior; última versão testada: 2026.3, conforme o manifesto publicado.
 
 ## Privacidade
 
@@ -22,7 +22,7 @@ A consulta do IP público utiliza um serviço externo (ipv4.icanhazip.com). O te
 
 ## Código e licenças
 
-O código Python disponível encontra-se em [wifiInfo.py](wifiInfo.py). Consulte [LICENSE](LICENSE) para a licença do projeto e [THIRD_PARTY.md](THIRD_PARTY.md) para informações sobre dependências externas. A árvore atual ainda não contém todos os elementos necessários para reproduzir o instalador publicado.
+O código Python disponível encontra-se em [wifiInfo.py](globalPlugins/wifiInfo.py). Consulte [LICENSE](LICENSE) para a licença do projeto e [THIRD_PARTY.md](THIRD_PARTY.md) para informações sobre dependências externas.
 
 ## Histórico e suporte
 

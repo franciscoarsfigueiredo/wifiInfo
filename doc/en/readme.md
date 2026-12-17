@@ -40,3 +40,7 @@ Added an intermittent beep while network information is being collected. It stop
 ### Version 2.1.3
 
 Added the Get network information option to the NVDA Tools menu and a category with the same name in Input Gestures. Fixed menu initialization to prevent add-on loading failures and added logging for menu-related errors. The NVDA+Alt+N shortcut and audible signal were retained.
+
+### Version 2.1.4
+
+Added English translations of messages and documentation. Unified the Portuguese documentation and translation folders under «pt», retaining Portuguese as the original language. All other features remain unchanged.
