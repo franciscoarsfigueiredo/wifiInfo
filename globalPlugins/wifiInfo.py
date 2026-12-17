@@ -671,16 +671,16 @@ def obter_ipv6_interface(interface_nome):
 def obter_ipv4_e_gateway_psutil(interface_nome):
     """Obtém IPv4, IPv6 e gateway usando APIs nativas (muito mais rápido que netsh)."""
     if not interface_nome:
-        return "Desconhecido", "Desconhecido", []
+        return _("Desconhecido"), _("Desconhecido"), []
 
     if not PSUTIL_AVAILABLE:
-        return "Desconhecido", "Desconhecido", []
+        return _("Desconhecido"), _("Desconhecido"), []
 
     try:
         addrs = psutil.net_if_addrs()
 
         # Buscar IPv4 da interface
-        ipv4 = "Desconhecido"
+        ipv4 = _("Desconhecido")
         if interface_nome in addrs:
             for addr in addrs[interface_nome]:
                 if addr.family == socket.AF_INET and not addr.address.startswith("127."):
@@ -693,12 +693,12 @@ def obter_ipv4_e_gateway_psutil(interface_nome):
         # Obter gateway via IP Helper API
         gateway = obter_gateway_nativa(interface_nome)
         if not gateway:
-            gateway = "Desconhecido"
+            gateway = _("Desconhecido")
 
         return ipv4, gateway, ipv6_list
 
     except Exception:
-        return "Desconhecido", "Desconhecido", []
+        return _("Desconhecido"), _("Desconhecido"), []
 
 
 def obter_ipv4_e_gateway(interface_nome):
@@ -727,7 +727,7 @@ def obter_estado_placa():
                 "estado": "ativa_conectada",
                 "tipo": "wifi",
                 "nome": obter_nome_interface_wifi(),
-                "mensagem": "Placa de rede ativa e conectada."
+                "mensagem": _("Placa de rede ativa e ligada.")
             }
         return {
             "estado": "desconhecido",
@@ -768,7 +768,7 @@ def obter_estado_placa():
                         "estado": "ativa_conectada",
                         "tipo": tipo,
                         "nome": nome,
-                        "mensagem": "Placa de rede ativa e conectada."
+                        "mensagem": _("Placa de rede ativa e ligada.")
                     }
 
         # Se chegou aqui, não encontrou nenhuma interface ativa e conectada
@@ -790,7 +790,7 @@ def obter_estado_placa():
                         "estado": "ativa_desconectada",
                         "tipo": tipo,
                         "nome": nome,
-                        "mensagem": _("A placa de rede ") + f"({tipo.upper()}) " + _("está ativa mas não conectada.\nConecte-se a uma rede.")
+                        "mensagem": _("A placa de rede ") + f"({tipo.upper()}) " + _("está ativa mas não ligada.\nLigue-se a uma rede.")
                     }
 
         # Se chegou aqui, verificar se há alguma interface desativada
@@ -871,14 +871,14 @@ def executar_teste_velocidade():
         packet_loss = data.get('packetLoss', 0)
 
         server = data.get('server', {})
-        server_name = server.get('name', 'N/A')
+        server_name = server.get('name', _("Não disponível"))
 
         # Formatar resultados
         resultado = (
             _("--- Teste de Velocidade ---\n\n")
             + _("Servidor: ") + f"{server_name}\n"
             + _("Ping: ") + f"{ping_latency:.1f} " + _("ms") + " (" + _("Jitter: ") + f"{ping_jitter:.1f} " + _("ms") + ")\n"
-            + _("Packet Loss: ") + f"{packet_loss * 100:.1f}%\n\n"
+            + _("Perda de pacotes: ") + f"{packet_loss * 100:.1f}%\n\n"
             + _("Download: ") + f"{download_mbps:.1f} " + _("Mbps\n")
             + _("Upload: ") + f"{upload_mbps:.1f} " + _("Mbps\n")
         )
@@ -886,7 +886,7 @@ def executar_teste_velocidade():
         return resultado
 
     except subprocess.TimeoutExpired:
-        return _("--- Teste de Velocidade ---\nTimeout - o teste demorou muito.")
+        return _("--- Teste de Velocidade ---\nTempo limite - o teste demorou muito.")
     except json.JSONDecodeError:
         return _("--- Teste de Velocidade ---\nErro ao processar resultados.")
     except Exception:
@@ -914,7 +914,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
             self._menuItem = self._toolsMenu.Append(wx.ID_ANY, _("Obter dados da rede"))
             tray.Bind(wx.EVT_MENU, self._onNetworkInfo, self._menuItem)
         except Exception:
-            log.exception("wifiInfo: erro ao criar a opção no menu Ferramentas")
+            log.exception(_("wifiInfo: erro ao criar a opção no menu Ferramentas"))
 
     def _onNetworkInfo(self, event):
         wx.CallAfter(self.script_info_rede, None)
@@ -926,7 +926,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
                 gui.mainFrame.sysTrayIcon.Unbind(wx.EVT_MENU, handler=self._onNetworkInfo, source=self._menuItem)
                 self._toolsMenu.Destroy(self._menuItem)
         except Exception:
-            log.exception("wifiInfo: erro ao remover a opção do menu Ferramentas")
+            log.exception(_("wifiInfo: erro ao remover a opção do menu Ferramentas"))
         finally:
             super().terminate()
 
@@ -975,7 +975,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
                 mensagem = (
                     _("Dados da rede Ethernet atual:\n\n")
-                    + _("Tipo de conexão: Ethernet (cabo)\n")
+                    + _("Tipo de ligação: Ethernet (cabo)\n")
                     + _("Interface: ") + f"{nome_iface}\n\n"
                     + _("Endereço IP v4 da máquina: ") + f"{ip_local}\n"
                     + _("Endereço IP v4 do gateway: ") + f"{gateway}\n"
@@ -1041,7 +1041,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
                             if data["estado_placa"]["tipo"] == "ethernet":
                                 mensagem_final = (
                                     _("Dados da rede Ethernet atual:\n\n")
-                                    + _("Tipo de conexão: Ethernet (cabo)\n")
+                                    + _("Tipo de ligação: Ethernet (cabo)\n")
                                     + _("Interface: ") + f"{data['nome_iface']}\n\n"
                                     + _("Endereço IP v4 da máquina: ") + f"{data['ip_local']}\n"
                                     + _("Endereço IP v4 do gateway: ") + f"{data['gateway']}\n"
