@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 <link rel="stylesheet" type="text/css" href="../style.css" media="screen"/>
-<title>mostra informações da rede 2.1.4</title>
+<title>mostra informações da rede 2.1.5</title>
 </head>
 <body>
 <h1>mostrar numa janela informações da rede</h1>
@@ -44,5 +44,8 @@ tem ainda dois botões, um para copiar o texto para a área de transferência e 
 <p>Adicionada a opção «Obter dados da rede» ao menu Ferramentas do NVDA e uma categoria com o mesmo nome em Definir comandos. Corrigida a inicialização do menu para evitar falhas no carregamento do extra e acrescentado o registo de erros relacionados com o menu. Mantidos o atalho NVDA+Alt+N e o sinal sonoro.</p>
 <h3>Versão 2.1.4</h3>
 <p>Adicionada a tradução inglesa das mensagens e da documentação. Uniformizadas as pastas portuguesas da documentação e das traduções para «pt», mantendo o português como idioma original. Mantidas as restantes funcionalidades.</p>
+<h3>Versão 2.1.5</h3>
+<p>Versão experimental: teste de velocidade por HTTPS na rede da Cloudflare, implementado em Python sem executáveis externos. Apresenta o operador (quando disponível), o centro de dados, a latência HTTP sem carga, jitter, download e upload. As velocidades são estimadas pelo percentil 90 de várias transferências, com um máximo de 83 MB em cada sentido; podem diferir do teste no navegador. Não mede perda de pacotes. A Cloudflare recebe o IP público e os dados de teste; se necessário, o IP público é consultado na RIPEstat para identificar o operador. Não são enviados a palavra-passe nem o nome da rede. Não é feita partilha opcional dos resultados. A versão é apenas para testes privados, até à validação das condições de utilização e do funcionamento.</p>
+<p>A latência é estimada pela mediana de 20 pedidos HTTPS sem corpo, descontando o tempo de processamento informado pelo servidor. O jitter é a média das diferenças absolutas entre amostras consecutivas. O resultado não equivale a um ping ICMP e pode diferir do navegador.</p>
 </body>
 </html>

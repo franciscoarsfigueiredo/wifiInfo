@@ -6,7 +6,7 @@ Extra para NVDA, em Windows, desenvolvido por Francisco Figueiredo (farfpt@gmail
 
 - Consulta do nome da rede Wi-Fi e da palavra-passe guardada, quando disponível.
 - Consulta dos endereços IPv4 local, do gateway e público.
-- Teste de velocidade da ligação, quando a dependência externa está disponível.
+- Teste de velocidade da ligação através da Cloudflare, sem executável externo.
 
 ## Instalação e utilização
 
@@ -14,11 +14,11 @@ Instale através da Loja de Extras do NVDA ou descarregue o ficheiro `.nvda-addo
 
 Prima NVDA+Alt+N ou escolha «Obter dados da rede» no menu Ferramentas do NVDA. O gesto pode ser alterado em Definir comandos, na categoria Obter dados da rede.
 
-Versão 2.1.4: NVDA 2019.3 ou posterior; última versão testada: 2026.3, conforme o manifesto publicado.
+Versão experimental 2.1.5 (a validar): NVDA 2019.3 ou posterior; última versão testada: 2026.3, conforme o manifesto publicado.
 
 ## Privacidade
 
-A consulta do IP público utiliza um serviço externo (ipv4.icanhazip.com). O teste de velocidade comunica com servidores externos e pode consumir dados. Não partilhe palavras-passe nem informações de rede sensíveis em relatórios de erros.
+A consulta do IP público utiliza um serviço externo (ipv4.icanhazip.com). O teste comunica com a Cloudflare e, se necessário, consulta o IP público na RIPEstat para identificar o operador. Pode consumir até 83 MB em cada sentido. Não partilhe palavras-passe nem informações de rede sensíveis em relatórios de erros.
 
 ## Código e licenças
 

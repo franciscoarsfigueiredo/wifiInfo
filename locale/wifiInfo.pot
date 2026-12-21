@@ -1,187 +1,191 @@
 # wifiInfo translation template.
 msgid ""
 msgstr ""
-"Project-Id-Version: wifiInfo 2.1.4\n"
+"Project-Id-Version: wifiInfo 2.1.5\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: globalPlugins/wifiInfo.py:535
+#: globalPlugins/wifiInfo.py:533
 msgid "requests não disponível"
 msgstr ""
 
-#: globalPlugins/wifiInfo.py:542 globalPlugins/wifiInfo.py:544 globalPlugins/wifiInfo.py:674 globalPlugins/wifiInfo.py:677 globalPlugins/wifiInfo.py:683 globalPlugins/wifiInfo.py:696 globalPlugins/wifiInfo.py:701
+#: globalPlugins/wifiInfo.py:540 globalPlugins/wifiInfo.py:542 globalPlugins/wifiInfo.py:672 globalPlugins/wifiInfo.py:675 globalPlugins/wifiInfo.py:681 globalPlugins/wifiInfo.py:694 globalPlugins/wifiInfo.py:699
 msgid "Desconhecido"
 msgstr ""
 
-#: globalPlugins/wifiInfo.py:730 globalPlugins/wifiInfo.py:771
-msgid "Placa de rede ativa e ligada."
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:736
+#: globalPlugins/wifiInfo.py:734
 msgid "psutil não disponível - estado da placa desconhecido"
 msgstr ""
 
-#: globalPlugins/wifiInfo.py:793
-msgid "está ativa mas não ligada.\nLigue-se a uma rede."
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:793 globalPlugins/wifiInfo.py:812
-msgid "A placa de rede "
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:812
-msgid "está desativada.\nAtive-a nas definições de rede."
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:820
+#: globalPlugins/wifiInfo.py:818
 msgid "Não foi possível encontrar uma placa de rede Wi-Fi ou Ethernet.\nVerifique se o hardware está instalado."
 msgstr ""
 
-#: globalPlugins/wifiInfo.py:828
-msgid "Erro ao verificar estado da placa de rede."
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:874
-msgid "Não disponível"
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:878
-msgid "--- Teste de Velocidade ---\n\n"
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:879
-msgid "Servidor: "
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:880
-msgid "ms"
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:880
-msgid "Jitter: "
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:880
-msgid "Ping: "
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:881
-msgid "Perda de pacotes: "
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:882 globalPlugins/wifiInfo.py:883
+#: globalPlugins/wifiInfo.py:1028 globalPlugins/wifiInfo.py:1029
 msgid "Mbps\n"
 msgstr ""
 
-#: globalPlugins/wifiInfo.py:882
-msgid "Download: "
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:883
-msgid "Upload: "
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:889
+#: globalPlugins/wifiInfo.py:1033
 msgid "--- Teste de Velocidade ---\nTempo limite - o teste demorou muito."
 msgstr ""
 
-#: globalPlugins/wifiInfo.py:891
-msgid "--- Teste de Velocidade ---\nErro ao processar resultados."
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:914 globalPlugins/wifiInfo.py:935
-msgid "Obter dados da rede"
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:917
-msgid "wifiInfo: erro ao criar a opção no menu Ferramentas"
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:929
-msgid "wifiInfo: erro ao remover a opção do menu Ferramentas"
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:934
+#: globalPlugins/wifiInfo.py:1078
 msgid "Mostra informações da rede e teste de velocidade"
 msgstr ""
 
-#: globalPlugins/wifiInfo.py:977 globalPlugins/wifiInfo.py:1043
-msgid "Dados da rede Ethernet atual:\n\n"
+#: globalPlugins/wifiInfo.py:1058 globalPlugins/wifiInfo.py:1079
+msgid "Obter dados da rede"
 msgstr ""
 
-#: globalPlugins/wifiInfo.py:978 globalPlugins/wifiInfo.py:1044
-msgid "Tipo de ligação: Ethernet (cabo)\n"
+#: globalPlugins/wifiInfo.py:728 globalPlugins/wifiInfo.py:769
+msgid "Placa de rede ativa e ligada."
 msgstr ""
 
-#: globalPlugins/wifiInfo.py:979 globalPlugins/wifiInfo.py:1045
-msgid "Interface: "
+#: globalPlugins/wifiInfo.py:826
+msgid "Erro ao verificar estado da placa de rede."
 msgstr ""
 
-#: globalPlugins/wifiInfo.py:980 globalPlugins/wifiInfo.py:1010 globalPlugins/wifiInfo.py:1046 globalPlugins/wifiInfo.py:1057
-msgid "Endereço IP v4 da máquina: "
+#: globalPlugins/wifiInfo.py:1029
+msgid "Upload: "
 msgstr ""
 
-#: globalPlugins/wifiInfo.py:981 globalPlugins/wifiInfo.py:1011 globalPlugins/wifiInfo.py:1047 globalPlugins/wifiInfo.py:1058
-msgid "Endereço IP v4 do gateway: "
+#: globalPlugins/wifiInfo.py:1061
+msgid "wifiInfo: erro ao criar a opção no menu Ferramentas"
 msgstr ""
 
-#: globalPlugins/wifiInfo.py:982 globalPlugins/wifiInfo.py:1012 globalPlugins/wifiInfo.py:1048 globalPlugins/wifiInfo.py:1059
-msgid "Endereço IP v4 externo: "
+#: globalPlugins/wifiInfo.py:1073
+msgid "wifiInfo: erro ao remover a opção do menu Ferramentas"
 msgstr ""
 
-#: globalPlugins/wifiInfo.py:987 globalPlugins/wifiInfo.py:1017 globalPlugins/wifiInfo.py:1051 globalPlugins/wifiInfo.py:1062
-msgid "Endereço IP v6: "
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:994
-msgid "Não foi possível obter a rede Wi-Fi atual.\nVerifique se está ligado a uma rede."
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:1000
+#: globalPlugins/wifiInfo.py:1144
 msgid "Execute como administrador"
 msgstr ""
 
-#: globalPlugins/wifiInfo.py:1007 globalPlugins/wifiInfo.py:1054
-msgid "Dados da rede Wi-Fi atual:\n\n"
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:1008 globalPlugins/wifiInfo.py:1055
-msgid "Nome da rede (SSID): "
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:1009 globalPlugins/wifiInfo.py:1056
-msgid "Palavra-passe: "
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:1070
-msgid "Informações da rede e Velocidade"
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:1081
-msgid "Dados da rede atual:\n\n"
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:1082
-msgid "IP local: "
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:1083
-msgid "Gateway: "
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:1084
-msgid "IP externo: "
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:1085
-msgid "Teste de velocidade não disponível ou falhou."
-msgstr ""
-
-#: globalPlugins/wifiInfo.py:1091 globalPlugins/wifiInfo.py:1115
+#: globalPlugins/wifiInfo.py:1232 globalPlugins/wifiInfo.py:1256
 msgid "Informações da rede"
 msgstr ""
 
-#: globalPlugins/wifiInfo.py:1124
+#: globalPlugins/wifiInfo.py:1265
 msgid "Erro ao obter informações da rede"
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1019
+msgid "Lisboa, Portugal"
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1019
+msgid "Porto, Portugal"
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1020
+msgid "Madrid, Espanha"
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1020
+msgid "Barcelona, Espanha"
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1021
+msgid "Paris, França"
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1021
+msgid "Londres, Reino Unido"
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1126 globalPlugins/wifiInfo.py:1156 globalPlugins/wifiInfo.py:1192 globalPlugins/wifiInfo.py:1203
+msgid "Endereço IP v4 externo: "
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1138
+msgid "Não foi possível obter a rede Wi-Fi atual.\nVerifique se está ligado a uma rede."
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:791
+msgid "está ativa mas não ligada.\nLigue-se a uma rede."
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:810
+msgid "está desativada.\nAtive-a nas definições de rede."
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1131 globalPlugins/wifiInfo.py:1161 globalPlugins/wifiInfo.py:1195 globalPlugins/wifiInfo.py:1206
+msgid "Endereço IP v6: "
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:791 globalPlugins/wifiInfo.py:810
+msgid "A placa de rede "
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1028
+msgid "Download: "
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1125 globalPlugins/wifiInfo.py:1155 globalPlugins/wifiInfo.py:1191 globalPlugins/wifiInfo.py:1202
+msgid "Endereço IP v4 do gateway: "
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1226
+msgid "Teste de velocidade não disponível ou falhou."
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1027
+msgid "ms"
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1124 globalPlugins/wifiInfo.py:1154 globalPlugins/wifiInfo.py:1190 globalPlugins/wifiInfo.py:1201
+msgid "Endereço IP v4 da máquina: "
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1214
+msgid "Informações da rede e Velocidade"
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1027
+msgid "Jitter: "
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1123 globalPlugins/wifiInfo.py:1189
+msgid "Interface: "
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1153 globalPlugins/wifiInfo.py:1200
+msgid "Palavra-passe: "
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1121 globalPlugins/wifiInfo.py:1187
+msgid "Dados da rede Ethernet atual:\n\n"
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1122 globalPlugins/wifiInfo.py:1188
+msgid "Tipo de ligação: Ethernet (cabo)\n"
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1151 globalPlugins/wifiInfo.py:1198
+msgid "Dados da rede Wi-Fi atual:\n\n"
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1152 globalPlugins/wifiInfo.py:1199
+msgid "Nome da rede (SSID): "
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1027
+msgid "Ping: "
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1026
+msgid "Servidor de teste: "
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1024
+msgid "--- Teste de Velocidade ---\n\n"
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1025
+msgid "Operador de Internet: "
+msgstr ""
+
+#: globalPlugins/wifiInfo.py:1025
+msgid "Não disponível"
 msgstr ""

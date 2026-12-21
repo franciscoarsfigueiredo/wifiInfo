@@ -38,10 +38,8 @@ try:
 except ImportError:
     REQUESTS_AVAILABLE = False
 
-# speedtest.exe para teste de velocidade
-import os
-SPEEDTEST_EXE = os.path.join(os.path.dirname(__file__), "speedtest.exe")
-SPEEDTEST_AVAILABLE = os.path.exists(SPEEDTEST_EXE)
+# Teste de velocidade Cloudflare em Python (sem executável externo)
+SPEEDTEST_AVAILABLE = True
 
 # ===========================
 # Native WiFi API (Windows)
@@ -833,64 +831,210 @@ def obter_estado_placa():
 # Funções de Teste de Velocidade
 # ===========================
 
-def executar_teste_velocidade():
-    """Executa teste de velocidade usando speedtest.exe via subprocess.
-    Retorna uma string formatada com os resultados ou None se não disponível.
-    """
-    if not SPEEDTEST_AVAILABLE:
-        return None
+def executar_teste_velocidade(ip_publico=None):
+    """Teste HTTPS experimental, sem executáveis ou bibliotecas adicionais."""
+    import http.client
+    import ipaddress
+    import json
+    import re
+    import statistics
+    import time
+    import urllib.parse
+    import urllib.request
+
+    # Limites de duração e tráfego para evitar testes excessivos.
+    host = "speed.cloudflare.com"
+    deadline = time.monotonic() + 105
+    conn = http.client.HTTPSConnection(host, timeout=8)
+    colo = None
+    operator = None
+    headers = {"User-Agent": "wifiInfo/2.1.5", "Accept-Encoding": "identity",
+               "Cache-Control": "no-cache"}
+
+    def check_time():
+        if time.monotonic() >= deadline:
+            raise TimeoutError()
+
+    def remember_colo(response):
+        nonlocal colo
+        ray = response.getheader("CF-Ray", "")
+        code = ray.rsplit("-", 1)[-1].upper()
+        if re.fullmatch(r"[A-Z]{3}", code):
+            colo = code
+
+    def request(method, path, body=None, max_bytes=0):
+        """Retorna tempos de resposta, transferência e corpo limitado."""
+        check_time()
+        request_headers = dict(headers)
+        if body is not None:
+            request_headers["Content-Type"] = "application/octet-stream"
+        # A latência HTTP deve excluir DNS, ligação TCP e negociação TLS.
+        # Se o servidor fechou a ligação anterior, preparar a nova antes do cronómetro.
+        if path == "/__down?bytes=0" and conn.sock is None:
+            conn.connect()
+        start = time.perf_counter()
+        conn.request(method, path, body=body, headers=request_headers)
+        with conn.getresponse() as resp:
+            t_headers = time.perf_counter()
+            remember_colo(resp)
+            if resp.status != 200:
+                raise OSError("HTTP %s" % resp.status)
+            encoding = resp.getheader("Content-Encoding", "identity").lower()
+            if encoding != "identity":
+                raise ValueError("Unexpected content encoding")
+            # Latência HTTP: preferir o tempo total declarado, caso exista.
+            # Caso contrário, descontar todos os componentes de processamento cfSpeed.
+            # O código público da Cloudflare documenta estes campos em Server-Timing.
+            timing = resp.getheader("Server-Timing", "")
+            combined = re.search(
+                r"(?:^|,)\s*cfReq(?:uest)?Dur(?:ation)?\s*;\s*dur=([0-9]+(?:\.[0-9]+)?)",
+                timing, re.IGNORECASE)
+            components = re.findall(
+                r"(?:^|,)\s*cfSpeed[a-zA-Z]*\s*;\s*dur=([0-9]+(?:\.[0-9]+)?)",
+                timing, re.IGNORECASE)
+            processing_ms = float(combined.group(1)) if combined and float(combined.group(1)) > 0 else sum(map(float, components))
+            # Não tornar a latência negativa se os tempos do servidor forem imprecisos.
+            latency = max(0.0, (t_headers - start) * 1000 - processing_ms)
+            first = resp.read(1)
+            t_first = time.perf_counter()
+            total = len(first)
+            # Guardar apenas os pequenos corpos de metadados; descartar dados de teste.
+            chunks = [first] if max_bytes <= 65536 else None
+            while total < max_bytes:
+                check_time()
+                chunk = resp.read(min(65536, max_bytes - total))
+                if not chunk:
+                    break
+                total += len(chunk)
+                if chunks is not None:
+                    chunks.append(chunk)
+            check_time()
+            if resp.read(1):
+                raise ValueError("Response exceeds the expected size")
+            end = time.perf_counter()
+            return latency, max(0.000001, end - t_first), max(0.000001, t_headers - start), total, b"".join(chunks) if chunks is not None else b""
+
+    def percentile90(values):
+        values = sorted(values)
+        pos = (len(values)-1) * 0.9
+        low = int(pos)
+        high = min(low+1, len(values)-1)
+        return values[low] + (values[high]-values[low]) * (pos-low)
+
+    def bandwidth(upload):
+        samples = []
+        # Aumentar o tamanho apenas se as pequenas transferências forem demasiado rápidas.
+        # Máximo de 83 MB em cada sentido, além de uma pequena resposta de confirmação.
+        for size, count in ((1000000, 3), (10000000, 3), (25000000, 2)):
+            durations = []
+            payload = bytes(size) if upload else None
+            for _sample in range(count):
+                check_time()
+                if upload:
+                    result = request("POST", "/__up", payload, max_bytes=65536)
+                    duration = result[2]
+                else:
+                    result = request("GET", "/__down?bytes=%d" % size, max_bytes=size)
+                    if result[3] != size:
+                        raise ValueError("Incomplete download")
+                    duration = result[1]
+                durations.append(duration)
+                if duration >= 0.02:
+                    samples.append((duration, size * 8 / duration / 1000000))
+            if statistics.median(durations) >= 1:
+                break
+        # Preferir amostras sustentadas, evitando velocidades inflacionadas por buffers.
+        sustained = [rate for duration, rate in samples if duration >= 0.3]
+        if not sustained:
+            sustained = [rate for duration, rate in samples]
+        if not sustained:
+            raise ValueError("No valid speed samples")
+        return percentile90(sustained)
+
+    def get_ripe_json(endpoint, resource):
+        check_time()
+        url = ("https://stat.ripe.net/data/" + endpoint + "/data.json?" +
+               urllib.parse.urlencode({"resource": resource}))
+        req = urllib.request.Request(url, headers={"User-Agent": "wifiInfo/2.1.5"})
+        with urllib.request.urlopen(req, timeout=5) as response:
+            raw = response.read(65537)
+            if len(raw) > 65536:
+                raise ValueError("Unexpected RIPEstat response")
+        data = json.loads(raw)
+        return data.get("data", {})
 
     try:
-        import json
+        # Aquecer a ligação; medir a latência sem tráfego de teste.
+        # O endpoint de zero bytes evita que o corpo influencie o RTT.
+        request("GET", "/__down?bytes=0", max_bytes=0)
+        pings = []
+        for i in range(20):
+            pings.append(request("GET", "/__down?bytes=0", max_bytes=0)[0])
+        ping_latency = statistics.median(pings)
+        ping_jitter = statistics.mean(abs(b-a) for a,b in zip(pings,pings[1:]))
+        download_mbps = bandwidth(False)
+        upload_mbps = bandwidth(True)
 
-        # Executar usando run_process (sem janela, sem roubar foco)
-        proc = run_process(
-            [SPEEDTEST_EXE, "--accept-license", "--accept-gdpr", "-f", "json", "--progress=no"],
-            timeout=120
-        )
+        # Metadados são opcionais; uma falha não invalida a medição.
+        test_colo = colo
+        try:
+            raw = request("GET", "/meta", max_bytes=65536)[4]
+            data = json.loads(raw)
+            if isinstance(data, dict):
+                org = data.get("asOrganization")
+                if isinstance(org, str) and org.strip():
+                    operator = " ".join(org.split())
+                    asn = str(data.get("asn", ""))
+                    if asn.isdigit():
+                        operator += " (AS" + asn + ")"
+                if not test_colo:
+                    code = data.get("colo")
+                    if isinstance(code, str) and re.fullmatch(r"[A-Z]{3}", code):
+                        test_colo = code
+        except Exception:
+            pass
+        finally:
+            colo = test_colo
 
-        if proc.returncode != 0:
-            return None
+        # A fonte alternativa só recebe o IP público, nunca SSID ou palavra-passe.
+        if not operator and ip_publico:
+            try:
+                address = ipaddress.ip_address(ip_publico.strip())
+                if address.is_global:
+                    info = get_ripe_json("network-info", str(address))
+                    asns = info.get("asns", [])
+                    if isinstance(asns, list) and len(asns) == 1 and str(asns[0]).isdigit():
+                        asn = "AS" + str(asns[0])
+                        overview = get_ripe_json("as-overview", asn)
+                        holder = overview.get("holder")
+                        if isinstance(holder, str) and holder.strip():
+                            operator = " ".join(holder.split()) + " (" + asn + ")"
+                        else:
+                            operator = asn
+            except Exception:
+                pass
 
-        # Parse JSON
-        data = json.loads(proc.stdout)
-
-        # Extrair dados do JSON
-        ping = data.get('ping', {})
-        ping_latency = ping.get('latency', 0)
-        ping_jitter = ping.get('jitter', 0)
-
-        download = data.get('download', {})
-        download_bandwidth = download.get('bandwidth', 0)
-        download_mbps = download_bandwidth / 125000
-
-        upload = data.get('upload', {})
-        upload_bandwidth = upload.get('bandwidth', 0)
-        upload_mbps = upload_bandwidth / 125000
-
-        packet_loss = data.get('packetLoss', 0)
-
-        server = data.get('server', {})
-        server_name = server.get('name', _("Não disponível"))
-
-        # Formatar resultados
+        server_name = "Cloudflare"
+        if colo:
+            city = {"LIS": _("Lisboa, Portugal"), "OPO": _("Porto, Portugal"),
+                    "MAD": _("Madrid, Espanha"), "BCN": _("Barcelona, Espanha"),
+                    "CDG": _("Paris, França"), "LHR": _("Londres, Reino Unido")}.get(colo)
+            server_name += " - " + (city + " (" + colo + ")" if city else colo)
         resultado = (
             _("--- Teste de Velocidade ---\n\n")
-            + _("Servidor: ") + f"{server_name}\n"
-            + _("Ping: ") + f"{ping_latency:.1f} " + _("ms") + " (" + _("Jitter: ") + f"{ping_jitter:.1f} " + _("ms") + ")\n"
-            + _("Perda de pacotes: ") + f"{packet_loss * 100:.1f}%\n\n"
+            + _("Operador de Internet: ") + (operator or _("Não disponível")) + "\n"
+            + _("Servidor de teste: ") + server_name + "\n"
+            + _("Ping: ") + f"{ping_latency:.1f} " + _("ms") + " (" + _("Jitter: ") + f"{ping_jitter:.1f} " + _("ms") + ")\n\n"
             + _("Download: ") + f"{download_mbps:.1f} " + _("Mbps\n")
             + _("Upload: ") + f"{upload_mbps:.1f} " + _("Mbps\n")
         )
-
         return resultado
-
-    except subprocess.TimeoutExpired:
+    except TimeoutError:
         return _("--- Teste de Velocidade ---\nTempo limite - o teste demorou muito.")
-    except json.JSONDecodeError:
-        return _("--- Teste de Velocidade ---\nErro ao processar resultados.")
     except Exception:
         return None
+    finally:
+        conn.close()
 
 
 # ===========================
@@ -1034,7 +1178,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
                 def speedtest_worker(data):
                     try:
-                        resultado_speedtest = executar_teste_velocidade()
+                        resultado_speedtest = executar_teste_velocidade(data.get("ip_externo"))
 
                         if resultado_speedtest:
                             # Construir mensagem final com informações de rede
@@ -1078,10 +1222,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
                             core.callLater(0, mostrar_resultado)
                         else:
                             mensagem_erro = (
-                                _("Dados da rede atual:\n\n")
-                                + _("IP local: ") + f"{data['ip_local']}\n"
-                                + _("Gateway: ") + f"{data['gateway']}\n"
-                                + _("IP externo: ") + f"{data['ip_externo']}\n\n"
+                                mensagem + "\n\n"
                                 + _("Teste de velocidade não disponível ou falhou.")
                             )
 
