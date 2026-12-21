@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 <link rel="stylesheet" type="text/css" href="../style.css" media="screen"/>
-<title>mostra informações da rede 2.1.5</title>
+<title>mostra informações da rede</title>
 </head>
 <body>
 <h1>mostrar numa janela informações da rede</h1>
@@ -17,35 +17,17 @@
 <p>Nuno Costa na melhoria feita no código tendo como base o extra wifiInfo.</p>
 <ul>
 <li>Criado em 26/01/2026</li>
-<li>Compatibilidade: NVDA versão 2019.3 e posteriores</li>
-<li>Download <a href="https://github.com/franciscoarsfigueiredo/wifiInfo/releases/latest/download/wifiInfo.nvda-addon">versão estável</a></li>
+<li>Compatibilidade: consulte o manifesto do extra para conhecer as versões do NVDA suportadas.</li>
+<li>Download <a href="https://github.com/franciscoarsfigueiredo/wifiInfo/releases/latest/download/wifiInfo.nvda-addon">versão mais recente</a></li>
 </ul>
 <h2>Apresentação</h2>
 <p>Este complemento mostra uma janela com o nome da rede sem fios atual, a palavra passe dessa rede, o IP v4 da máquina, IP v4 do gateway, o IP v4 externo, o IP v6 e realiza um teste de velocidade da rede.
 tem ainda dois botões, um para copiar o texto para a área de transferência e outro para fechar a janela.</p>
 <p>O comando é NVDA+Alt+N, que pode ser alterado na categoria «Obter dados da rede» em Definir comandos. A função também está disponível no menu Ferramentas do NVDA.</p>
-<h2>Alterações</h2>
-<p>Versão 1.0</p>
-<ul>
-<li>Lançamento inicial</li>
-</ul>
-<p>versão 2.0</p>
-<ul>
-<li>adicionado IP v6</li>
-</ul>
-<p>adicionado o teste de velocidade.</p>
-<h3>Versão 2.1</h3>
-<p>Adicionada compatibilidade com o NVDA 2026.1.</p>
-<h3>Versão 2.1.1</h3>
-<p>Versão estável para o NVDA 2026.</p>
-<h3>Versão 2.1.2</h3>
-<p>Adicionado um sinal sonoro intermitente durante a recolha dos dados da rede, que termina quando o processamento acaba ou é interrompido por erro.</p>
-<h3>Versão 2.1.3</h3>
-<p>Adicionada a opção «Obter dados da rede» ao menu Ferramentas do NVDA e uma categoria com o mesmo nome em Definir comandos. Corrigida a inicialização do menu para evitar falhas no carregamento do extra e acrescentado o registo de erros relacionados com o menu. Mantidos o atalho NVDA+Alt+N e o sinal sonoro.</p>
-<h3>Versão 2.1.4</h3>
-<p>Adicionada a tradução inglesa das mensagens e da documentação. Uniformizadas as pastas portuguesas da documentação e das traduções para «pt», mantendo o português como idioma original. Mantidas as restantes funcionalidades.</p>
-<h3>Versão 2.1.5</h3>
-<p>Versão experimental: teste de velocidade por HTTPS na rede da Cloudflare, implementado em Python sem executáveis externos. Apresenta o operador (quando disponível), o centro de dados, a latência HTTP sem carga, jitter, download e upload. As velocidades são estimadas pelo percentil 90 de várias transferências, com um máximo de 83 MB em cada sentido; podem diferir do teste no navegador. Não mede perda de pacotes. A Cloudflare recebe o IP público e os dados de teste; se necessário, o IP público é consultado na RIPEstat para identificar o operador. Não são enviados a palavra-passe nem o nome da rede. Não é feita partilha opcional dos resultados. A versão é apenas para testes privados, até à validação das condições de utilização e do funcionamento.</p>
+<h2>Teste de velocidade</h2>
+<p>Teste de velocidade por HTTPS na rede da Cloudflare, implementado em Python sem executáveis externos. Apresenta o operador (quando disponível), o centro de dados, a latência HTTP sem carga, jitter, download e upload. As velocidades são estimadas pelo percentil 90 de várias transferências, com um máximo de 83 MB em cada sentido; podem diferir do teste no navegador. Não mede perda de pacotes. A Cloudflare recebe o IP público e os dados de teste; se necessário, o IP público é consultado na RIPEstat para identificar o operador. Não são enviados a palavra-passe nem o nome da rede. Não é feita partilha opcional dos resultados. Foi pedido à Cloudflare um esclarecimento sobre as condições de utilização do serviço por aplicações de terceiros.</p>
 <p>A latência é estimada pela mediana de 20 pedidos HTTPS sem corpo, descontando o tempo de processamento informado pelo servidor. O jitter é a média das diferenças absolutas entre amostras consecutivas. O resultado não equivale a um ping ICMP e pode diferir do navegador.</p>
+<h2>Alterações</h2>
+<p>Consulte o <a href="https://github.com/franciscoarsfigueiredo/wifiInfo/blob/main/CHANGELOG.md">histórico de alterações</a> no GitHub.</p>
 </body>
 </html>

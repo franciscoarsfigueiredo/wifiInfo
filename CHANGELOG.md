@@ -1,8 +1,14 @@
 # Histórico de alterações
 
-## 2.1.5 — experimental
+## 2.1.6
 
-- Versão experimental: teste de velocidade por HTTPS na rede da Cloudflare, implementado em Python sem executáveis externos. Apresenta o operador (quando disponível), o centro de dados, a latência HTTP sem carga, jitter, download e upload. As velocidades são estimadas pelo percentil 90 de várias transferências, com um máximo de 83 MB em cada sentido; podem diferir do teste no navegador. Não mede perda de pacotes. A Cloudflare recebe o IP público e os dados de teste; se necessário, o IP público é consultado na RIPEstat para identificar o operador. Não são enviados a palavra-passe nem o nome da rede. Não é feita partilha opcional dos resultados. A versão é apenas para testes privados, até à validação das condições de utilização e do funcionamento.
+- Atualizado o manifesto para declarar compatibilidade com o NVDA 2027.1.
+- Simplificada a documentação em português e inglês, com ligações permanentes para a versão mais recente e para o histórico de alterações.
+- Sem alterações ao código do extra.
+
+## 2.1.5
+
+- Teste de velocidade por HTTPS na rede da Cloudflare, implementado em Python sem executáveis externos. Apresenta o operador (quando disponível), o centro de dados, a latência HTTP sem carga, jitter, download e upload. As velocidades são estimadas pelo percentil 90 de várias transferências, com um máximo de 83 MB em cada sentido; podem diferir do teste no navegador. Não mede perda de pacotes. A Cloudflare recebe o IP público e os dados de teste; se necessário, o IP público é consultado na RIPEstat para identificar o operador. Não são enviados a palavra-passe nem o nome da rede. Não é feita partilha opcional dos resultados. As condições de utilização do serviço por aplicações de terceiros foram objeto de um pedido de esclarecimento à Cloudflare.
 - A latência é estimada pela mediana de 20 pedidos HTTPS sem corpo, descontando o tempo de processamento informado pelo servidor. O jitter é a média das diferenças absolutas entre amostras consecutivas. O resultado não equivale a um ping ICMP e pode diferir do navegador.
 
 ## 2.1.4

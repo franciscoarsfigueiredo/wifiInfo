@@ -14,7 +14,7 @@ Instale através da Loja de Extras do NVDA ou descarregue o ficheiro `.nvda-addo
 
 Prima NVDA+Alt+N ou escolha «Obter dados da rede» no menu Ferramentas do NVDA. O gesto pode ser alterado em Definir comandos, na categoria Obter dados da rede.
 
-Versão experimental 2.1.5 (a validar): NVDA 2019.3 ou posterior; última versão testada: 2026.3, conforme o manifesto publicado.
+Consulte o manifesto do extra para conhecer as versões do NVDA suportadas.
 
 ## Privacidade
 
